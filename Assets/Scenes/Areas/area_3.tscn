@@ -1,0 +1,91 @@
+[gd_scene load_steps=9 format=3 uid="uid://4afu7ci5dbhr"]
+
+[ext_resource type="PackedScene" uid="uid://2ee2a0yd4p4j" path="res://Assets/Scenes/Area Functionality/area_template.tscn" id="1_38vas"]
+
+[sub_resource type="Curve2D" id="Curve2D_5each"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 8.01907, 0.942337, 0, 0, 0, 0, 36, 2, 0, 0, 0, 0, 74, 2)
+}
+point_count = 4
+
+[sub_resource type="Curve2D" id="Curve2D_gxerl"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, -61, 0, 0, 0, 0, 0, -91)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_xddly"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 86, 2, 0, 0, 0, 0, 142, 2, 0, 0, 0, 0, 177, 2)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_0kes6"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -181, 113, 0, 0, 0, 0, -181, 40, 0, 0, 0, 0, -181, -21)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_4r8vi"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, -61, 0, 0, 0, 0, 0, -116)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_livah"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, -61, 0, 0, 0, 0, 0, -63)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_oxpmy"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, -61, 0, 0, 0, 0, 0, -87)
+}
+point_count = 3
+
+[node name="Area2" instance=ExtResource("1_38vas")]
+
+[node name="Player" parent="PlayerStartPosition" index="0"]
+position = Vector2(-27, -47)
+
+[node name="MovingPlatformLarge" parent="MovingPlatform" index="0"]
+curve = SubResource("Curve2D_5each")
+
+[node name="MovingPlatformLarge2" parent="MovingPlatform" index="1"]
+curve = SubResource("Curve2D_gxerl")
+
+[node name="MovingPlatformLarge3" parent="MovingPlatform" index="2"]
+curve = SubResource("Curve2D_xddly")
+
+[node name="MovingPlatformLarge4" parent="MovingPlatform" index="3"]
+curve = SubResource("Curve2D_0kes6")
+
+[node name="MovingPlatformLarge5" parent="MovingPlatform" index="4"]
+curve = SubResource("Curve2D_4r8vi")
+
+[node name="MovingPlatformLarge6" parent="MovingPlatform" index="5"]
+curve = SubResource("Curve2D_livah")
+
+[node name="MovingPlatformLarge7" parent="MovingPlatform" index="6"]
+curve = SubResource("Curve2D_oxpmy")
+
+[node name="AreaExit" parent="." index="3"]
+position = Vector2(447, -127)
+rotation = 6.27741
+
+[node name="EnergyCell1" parent="EnergyCells" index="0"]
+position = Vector2(318, -152)
+
+[node name="EnergyCell2" parent="EnergyCells" index="1"]
+position = Vector2(150, -137)
+
+[node name="EnergyCell3" parent="EnergyCells" index="2"]
+position = Vector2(171, -137)

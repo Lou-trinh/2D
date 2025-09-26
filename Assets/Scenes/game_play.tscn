@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqf2akcfqd3lo"]
+
+[ext_resource type="PackedScene" uid="uid://b5lnsasms2j4p" path="res://Assets/Scenes/UI/hud.tscn" id="1_e3xov"]
+[ext_resource type="PackedScene" uid="uid://c75afbhnh7cui" path="res://Assets/Scenes/player.tscn" id="1_s6xof"]
+
+[node name="GamePlay" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("1_e3xov")]
+
+[node name="Player" parent="." instance=ExtResource("1_s6xof")]
+
+[node name="Area" type="Node2D" parent="." groups=["area_container"]]

@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://c01epeo0b11lo"]
+
+[ext_resource type="Script" path="res://Assets/Script/AreaExit.cs" id="1_42hpf"]
+[ext_resource type="Texture2D" uid="uid://cvms1wl20m1tr" path="res://Assets/Sprites/portal.png" id="1_a2coi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xmn7w"]
+radius = 16.2758
+
+[node name="AreaExit" type="Area2D" node_paths=PackedStringArray("Sprite") groups=["area_exits"]]
+collision_layer = 65536
+script = ExtResource("1_42hpf")
+Sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." groups=["area_exits"]]
+z_index = -10
+position = Vector2(-11, 0)
+texture = ExtResource("1_a2coi")
+region_enabled = true
+region_rect = Rect2(22, 0, 22, 22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-11, 0)
+scale = Vector2(0.798734, 0.764038)
+shape = SubResource("CircleShape2D_xmn7w")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://bo7wcvbnvpy2m"]
+
+[ext_resource type="Texture2D" uid="uid://by335qwy2lxmy" path="res://Assets/Sprites/platform1_large.png" id="1_rkpdx"]
+[ext_resource type="Script" path="res://Assets/Script/MovingPlatformLarge.cs" id="1_rn4lk"]
+
+[sub_resource type="Curve2D" id="Curve2D_x21qs"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, -61, 0, 0, 0, 0, 0, -63)
+}
+point_count = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_igdrd"]
+size = Vector2(32, 4)
+
+[node name="MovingPlatformLarge" type="Path2D" node_paths=PackedStringArray("PathFollow2DNode")]
+position = Vector2(-1, -4)
+curve = SubResource("Curve2D_x21qs")
+script = ExtResource("1_rn4lk")
+PathFollow2DNode = NodePath("PathFollow2D")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="."]
+position = Vector2(0, 2)
+rotates = false
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="PathFollow2D"]
+remote_path = NodePath("../../AnimatableBody2D")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="."]
+position = Vector2(0, 2)
+collision_layer = 512
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D"]
+position = Vector2(0, 2)
+texture = ExtResource("1_rkpdx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D"]
+visible = false
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_igdrd")
+one_way_collision = true

@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://cdsne507dkwnl"]
+
+[ext_resource type="Script" path="res://Assets/Script/EnergyCell.cs" id="1_jxgs8"]
+[ext_resource type="Texture2D" uid="uid://bm5171sng5ckb" path="res://Assets/Sprites/energy_cell.png" id="2_h8iai"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2nfhp"]
+size = Vector2(10, 14)
+
+[node name="EnergyCell" type="Area2D" groups=["energy_cells"]]
+script = ExtResource("1_jxgs8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_h8iai")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_2nfhp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
